@@ -31,10 +31,23 @@ const Layout = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Floating Coffee Beans */}
+      <div className="coffee-beans-bg">
+        <div className="floating-bean" style={{ fontSize: '32px' }}>☕</div>
+        <div className="floating-bean" style={{ fontSize: '28px' }}>☕</div>
+        <div className="floating-bean" style={{ fontSize: '36px' }}>☕</div>
+        <div className="floating-bean" style={{ fontSize: '30px' }}>☕</div>
+        <div className="floating-bean" style={{ fontSize: '34px' }}>☕</div>
+      </div>
+
+      {/* Ambient Light Orbs */}
+      <div className="ambient-orb ambient-orb-1"></div>
+      <div className="ambient-orb ambient-orb-2"></div>
+
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'bg-stone-50/95 backdrop-blur-md shadow-sm py-3'
+            ? 'premium-navbar py-3'
             : 'bg-transparent py-5'
         }`}
         data-testid="navbar"
