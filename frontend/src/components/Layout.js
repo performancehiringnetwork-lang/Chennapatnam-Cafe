@@ -133,27 +133,27 @@ const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="bg-primary text-primary-foreground py-12" data-testid="footer">
+      <footer className="bg-[#1a0f0a]/80 backdrop-blur-xl border-t border-[#D4A373]/10 text-[#F5F5DC] py-12 relative z-10" data-testid="footer">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Coffee className="w-6 h-6" />
-                <span className="text-xl font-heading font-bold">Chennapatnam Filter Coffee</span>
+              <div className="flex items-center gap-2 mb-4 group">
+                <Coffee className="w-6 h-6 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.5)]" />
+                <span className="text-xl font-heading font-bold luxury-gradient-text">Chennapatnam Filter Coffee</span>
               </div>
-              <p className="text-stone-300 text-sm">
+              <p className="text-[#D4A373]/70 text-sm">
                 Authentic South Indian Coffee Experience
               </p>
             </div>
 
             <div>
-              <h3 className="font-heading font-semibold text-lg mb-4">Quick Links</h3>
+              <h3 className="font-heading font-semibold text-lg mb-4 text-[#D4A373]">Quick Links</h3>
               <div className="space-y-2">
                 {navLinks.map((link) => (
                   <Link
                     key={link.to}
                     to={link.to}
-                    className="block text-stone-300 hover:text-secondary transition-colors text-sm"
+                    className="block text-[#F5F5DC]/80 hover:text-[#D4A373] transition-colors text-sm"
                   >
                     {link.label}
                   </Link>
@@ -162,14 +162,14 @@ const Layout = () => {
             </div>
 
             <div>
-              <h3 className="font-heading font-semibold text-lg mb-4">Contact</h3>
-              <p className="text-stone-300 text-sm mb-2">MVP Colony, Visakhapatnam</p>
-              <p className="text-stone-300 text-sm mb-2">Phone: 99666 94748</p>
-              <p className="text-stone-300 text-sm">Open Daily: 5:00 AM - 10:00 PM</p>
+              <h3 className="font-heading font-semibold text-lg mb-4 text-[#D4A373]">Contact</h3>
+              <p className="text-[#F5F5DC]/80 text-sm mb-2">MVP Colony, Visakhapatnam</p>
+              <p className="text-[#F5F5DC]/80 text-sm mb-2">Phone: 99666 94748</p>
+              <p className="text-[#F5F5DC]/80 text-sm">Open Daily: 5:00 AM - 10:00 PM</p>
             </div>
           </div>
 
-          <div className="mt-8 pt-8 border-t border-stone-600 text-center text-stone-300 text-sm">
+          <div className="mt-8 pt-8 border-t border-[#D4A373]/10 text-center text-[#D4A373]/60 text-sm">
             <p>© 2026 Chennapatnam Filter Coffee. All rights reserved.</p>
           </div>
         </div>
