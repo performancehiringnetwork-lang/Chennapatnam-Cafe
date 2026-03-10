@@ -1,0 +1,179 @@
+{
+  "design_system": {
+    "name": "Chennapatnam Heritage",
+    "description": "A warm, authentic South Indian coffee shop aesthetic blending traditional brass/earth tones with modern, clean typography and generous spacing.",
+    "theme": "light",
+    "typography": {
+      "font_family": {
+        "heading": "Playfair Display, serif",
+        "body": "Manrope, sans-serif",
+        "accent": "Caveat, cursive"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tight leading-tight",
+        "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body_lg": "text-lg md:text-xl leading-relaxed",
+        "body_base": "text-base leading-relaxed text-stone-600",
+        "caption": "text-sm text-stone-500 uppercase tracking-widest"
+      }
+    },
+    "colors": {
+      "primary": {
+        "DEFAULT": "#4A2C2A",
+        "foreground": "#FAFAF9",
+        "hover": "#3E2523",
+        "description": "Deep Roasted Coffee - Used for primary actions, headings, and strong brand elements."
+      },
+      "secondary": {
+        "DEFAULT": "#D4A373",
+        "foreground": "#291C16",
+        "hover": "#C89565",
+        "description": "Golden Crema/Brass - Used for highlights, icons, and secondary buttons."
+      },
+      "accent": {
+        "DEFAULT": "#8A9A5B",
+        "foreground": "#FFFFFF",
+        "description": "Coffee Leaf Green - Used for success states, nature motifs, and freshness indicators."
+      },
+      "background": {
+        "DEFAULT": "#FAFAF9",
+        "paper": "#F5F5F4",
+        "subtle": "#E7E5E4",
+        "description": "Warm Stone/Paper - Main background, avoids harsh white."
+      },
+      "surface": {
+        "DEFAULT": "#FFFFFF",
+        "hover": "#FAFAF9",
+        "description": "Clean White - Used for cards and elevated surfaces."
+      },
+      "text": {
+        "main": "#291C16",
+        "muted": "#78716C",
+        "light": "#A8A29E",
+        "description": "Dark Espresso & Stone Greys - Softer than pure black for better readability."
+      },
+      "border": {
+        "DEFAULT": "#E7E5E4",
+        "focus": "#D4A373"
+      }
+    },
+    "spacing": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "section_padding": "py-16 md:py-24",
+      "element_spacing": "space-y-6 or gap-6",
+      "radius": {
+        "default": "rounded-xl",
+        "button": "rounded-full",
+        "card": "rounded-2xl"
+      }
+    },
+    "shadows": {
+      "card": "shadow-[0_2px_8px_rgba(74,44,42,0.08)]",
+      "hover": "shadow-[0_8px_24px_rgba(74,44,42,0.12)]",
+      "text": "text-shadow-sm"
+    },
+    "visual_enhancers": {
+      "texture": "bg-[url('https://www.transparenttextures.com/patterns/cream-paper.png')] opacity-50",
+      "glass": "bg-stone-50/80 backdrop-blur-md border-b border-stone-200/50",
+      "gradient": "bg-gradient-to-br from-[#4A2C2A] to-[#6D4C41]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#4A2C2A] text-[#FAFAF9] hover:bg-[#3E2523] rounded-full px-8 py-3 font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
+      "secondary": "bg-[#D4A373] text-[#291C16] hover:bg-[#C89565] rounded-full px-8 py-3 font-medium transition-all duration-300 hover:-translate-y-1",
+      "outline": "border-2 border-[#4A2C2A] text-[#4A2C2A] hover:bg-[#4A2C2A] hover:text-[#FAFAF9] rounded-full px-8 py-3 font-medium transition-all duration-300"
+    },
+    "cards": {
+      "feature": "bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 border border-stone-100 group",
+      "menu_item": "bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex justify-between items-center border-l-4 border-transparent hover:border-[#D4A373]"
+    },
+    "inputs": {
+      "default": "bg-white border border-stone-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-[#D4A373] focus:border-transparent outline-none transition-all placeholder:text-stone-400"
+    },
+    "navigation": {
+      "wrapper": "fixed top-0 w-full z-50 transition-all duration-300",
+      "scrolled": "bg-[#FAFAF9]/90 backdrop-blur-md shadow-sm py-4",
+      "transparent": "bg-transparent py-6",
+      "link": "text-[#291C16] hover:text-[#D4A373] font-medium transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#D4A373] after:transition-all hover:after:w-full"
+    }
+  },
+  "layout_strategies": {
+    "hero_section": {
+      "type": "split_screen_asymmetric",
+      "description": "Text on left (40%), Image on right (60%) with organic shape mask or floating elements.",
+      "classes": "grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[90vh]"
+    },
+    "menu_grid": {
+      "type": "bento_grid",
+      "description": "Masonry-style layout for menu categories. Coffee takes prominence.",
+      "classes": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+    },
+    "testimonials": {
+      "type": "scrolling_cards",
+      "description": "Horizontal scroll or marquee of review cards.",
+      "classes": "flex gap-6 overflow-x-auto pb-8 snap-x"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1758387941825-a6ecaec9c14d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxzb3V0aCUyMGluZGlhbiUyMGZpbHRlciUyMGNvZmZlZSUyMGJyYXNzJTIwdHVtYmxlcnxlbnwwfHx8fDE3NzMxNjg4NDF8MA&ixlib=rb-4.1.0&q=85",
+      "about_interior": "https://images.pexels.com/photos/35204925/pexels-photo-35204925.jpeg",
+      "coffee_making": "https://images.unsplash.com/photo-1668236482744-b48b28650f12?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxzb3V0aCUyMGluZGlhbiUyMGZpbHRlciUyMGNvZmZlZSUyMGJyYXNzJTIwdHVtYmxlcnxlbnwwfHx8fDE3NzMxNjg4NDF8MA&ixlib=rb-4.1.0&q=85",
+      "snacks_generic": "https://images.unsplash.com/photo-1771770083589-0a6f61adcf65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBiaXNjdWl0cyUyMHRlYSUyMHRpbWV8ZW58MHx8fHwxNzczMTY4ODk0fDA&ixlib=rb-4.1.0&q=85",
+      "cafe_ambience": "https://images.pexels.com/photos/30564862/pexels-photo-30564862.jpeg",
+      "happy_customers": "https://images.pexels.com/photos/13725271/pexels-photo-13725271.jpeg"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width-1.5"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "variants": {
+      "fadeInUp": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.5, "ease": "easeOut" }
+      },
+      "staggerContainer": {
+        "animate": { "transition": { "staggerChildren": 0.1 } }
+      },
+      "scaleIn": {
+        "initial": { "opacity": 0, "scale": 0.9 },
+        "animate": { "opacity": 1, "scale": 1 },
+        "transition": { "duration": 0.4 }
+      }
+    }
+  },
+  "accessibility": {
+    "rules": [
+      "Ensure text contrast ratio of 4.5:1 for normal text.",
+      "Use semantic HTML tags (nav, main, section, article).",
+      "All images must have alt text.",
+      "Interactive elements must have focus states (ring-2 ring-offset-2 ring-[#D4A373]).",
+      "Use data-testid for all interactive elements."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' and 'framer-motion' immediately.",
+    "Update 'tailwind.config.js' with the custom colors and font families defined above.",
+    "Create a 'Layout' component that wraps all pages with the Navbar and Footer.",
+    "Use the 'Playfair Display' font for all headings to establish the brand identity.",
+    "Implement the 'Bento' grid for the Menu page to make it visually interesting.",
+    "Ensure the 'Book a Table' or 'Order Now' CTA is always visible in the Navbar.",
+    "Use the provided image URLs for the respective sections. Do not use placeholders.",
+    "Apply the 'paper' texture background to the main body or specific sections for depth.",
+    "For the 'Reviews' section, use a masonry or carousel layout.",
+    "Ensure the 'Contact' page has a working Google Maps embed (iframe)."
+  ],
+  "universal_guidelines": [
+    "Do not use generic 'blue' for links or buttons. Use the brand's Coffee Brown or Brass.",
+    "Avoid pure black (#000000). Use the defined 'Dark Espresso' (#291C16).",
+    "Add generous padding to all sections. Don't cram content.",
+    "Use 'rounded-xl' or 'rounded-2xl' for borders to match the organic feel.",
+    "Always add hover effects to interactive elements to make the site feel alive."
+  ]
+}
