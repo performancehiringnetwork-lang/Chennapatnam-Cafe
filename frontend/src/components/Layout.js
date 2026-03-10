@@ -100,7 +100,7 @@ const Layout = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-stone-50 border-t border-stone-200 overflow-hidden"
+              className="md:hidden glass-card overflow-hidden mt-2 rounded-2xl"
               data-testid="mobile-menu"
             >
               <div className="px-4 py-4 space-y-3">
@@ -108,8 +108,8 @@ const Layout = () => {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className={`block py-2 text-[#291C16] hover:text-secondary font-medium ${
-                      location.pathname === link.to ? 'text-secondary' : ''
+                    className={`block py-2 text-[#F5F5DC] hover:text-[#D4A373] font-medium transition-colors ${
+                      location.pathname === link.to ? 'text-[#D4A373]' : ''
                     }`}
                     data-testid={`mobile-nav-${link.label.toLowerCase()}`}
                   >
@@ -118,7 +118,7 @@ const Layout = () => {
                 ))}
                 <a
                   href="tel:9966694748"
-                  className="block bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-6 py-3 font-medium text-center"
+                  className="block premium-button text-white rounded-full px-6 py-3 font-medium text-center relative z-10"
                   data-testid="mobile-call-button"
                 >
                   Call Now
