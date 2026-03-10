@@ -36,45 +36,52 @@ const Home = () => {
   return (
     <div>
       <section
-        className="min-h-[90vh] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20"
+        className="min-h-[90vh] grid grid-cols-1 lg:grid-cols-12 gap-12 items-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-20 relative z-10"
         data-testid="hero-section"
       >
+        {/* Coffee Steam Effect */}
+        <div className="absolute top-20 left-10 pointer-events-none hidden lg:block">
+          <div className="steam"></div>
+          <div className="steam"></div>
+          <div className="steam"></div>
+        </div>
+
         <motion.div
           className="lg:col-span-5 space-y-6"
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight text-primary font-heading">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight font-heading luxury-gradient-text drop-shadow-[0_2px_30px_rgba(212,163,115,0.4)]">
             Authentic South Indian Filter Coffee in Visakhapatnam
           </h1>
-          <p className="text-lg md:text-xl leading-relaxed text-stone-600">
+          <p className="text-lg md:text-xl leading-relaxed text-[#F5F5DC]/90">
             Start your day with the rich aroma of freshly brewed filter coffee. At Chennapatnam
             Filter Coffee, we bring you the traditional taste of South India in a warm and welcoming
             café environment.
           </p>
-          <div className="space-y-3 text-stone-600">
+          <div className="space-y-3 text-[#F5F5DC]/80">
             <p className="flex items-center gap-2">
-              <Coffee className="w-5 h-5 text-secondary" /> Freshly brewed filter coffee
+              <Coffee className="w-5 h-5 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.6)]" /> Freshly brewed filter coffee
             </p>
             <p className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-secondary" /> Opens early at 5 AM
+              <Star className="w-5 h-5 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.6)]" /> Opens early at 5 AM
             </p>
             <p className="flex items-center gap-2">
-              <Star className="w-5 h-5 text-secondary" /> Friendly service and peaceful ambience
+              <Star className="w-5 h-5 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.6)]" /> Friendly service and peaceful ambience
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/menu"
-              className="bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-8 py-3 font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-center"
+              className="premium-button text-white rounded-full px-8 py-3 font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(212,163,115,0.8)] text-center relative z-10"
               data-testid="view-menu-button"
             >
               View Menu
             </Link>
             <Link
               to="/contact"
-              className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full px-8 py-3 font-medium transition-all duration-300 text-center"
+              className="border-2 border-[#D4A373] text-[#F5F5DC] hover:bg-[#D4A373]/20 backdrop-blur-sm rounded-full px-8 py-3 font-medium transition-all duration-300 text-center relative z-10 hover:shadow-[0_0_20px_rgba(212,163,115,0.5)]"
               data-testid="get-directions-button"
             >
               Get Directions
@@ -88,12 +95,14 @@ const Home = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <img
-            src="https://images.unsplash.com/photo-1758387941825-a6ecaec9c14d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxzb3V0aCUyMGluZGlhbiUyMGZpbHRlciUyMGNvZmZlZSUyMGJyYXNzJTIwdHVtYmxlcnxlbnwwfHx8fDE3NzMxNjg4NDF8MA&ixlib=rb-4.1.0&q=85"
-            alt="South Indian Filter Coffee"
-            className="w-full h-auto rounded-2xl shadow-[0_8px_24px_rgba(74,44,42,0.12)]"
-            data-testid="hero-image"
-          />
+          <div className="premium-image-container golden-glow">
+            <img
+              src="https://images.unsplash.com/photo-1758387941825-a6ecaec9c14d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxzb3V0aCUyMGluZGlhbiUyMGZpbHRlciUyMGNvZmZlZSUyMGJyYXNzJTIwdHVtYmxlcnxlbnwwfHx8fDE3NzMxNjg4NDF8MA&ixlib=rb-4.1.0&q=85"
+              alt="South Indian Filter Coffee"
+              className="w-full h-auto rounded-2xl"
+              data-testid="hero-image"
+            />
+          </div>
         </motion.div>
       </section>
 
