@@ -104,8 +104,9 @@ class ChennapatnamAPITester:
 
     def test_newsletter_subscription(self):
         """Test POST /api/newsletter - subscribe with email"""
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         newsletter_data = {
-            "email": "newsletter@example.com"
+            "email": f"newsletter_{timestamp}@example.com"
         }
         
         success, response = self.run_test(
