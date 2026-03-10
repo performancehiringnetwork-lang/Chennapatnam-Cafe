@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Coffee, Leaf, Cookie } from 'lucide-react';
+import { Coffee, Leaf, Cookie, Milk, Beer, UtensilsCrossed, Drumstick, Egg, Salad, CupSoda } from 'lucide-react';
 
 const Menu = () => {
+  const [activeCategory, setActiveCategory] = useState('all');
+
   const fadeInUp = {
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
@@ -10,22 +12,185 @@ const Menu = () => {
   };
 
   const coffeeItems = [
-    { name: 'Classic Filter Coffee', price: 30, description: 'Traditional South Indian strong filter coffee' },
-    { name: 'Special Filter Coffee', price: 40, description: 'Extra rich and aromatic coffee with creamy milk' },
-    { name: 'Strong Coffee', price: 35, description: 'Perfect for those who love bold flavors' },
-    { name: 'Milk Coffee', price: 30, description: 'Smooth and balanced coffee with milk' },
+    { name: 'Filter Coffee', price: 30 },
+    { name: 'Premium Filter Coffee', price: 40 },
+    { name: 'Black Coffee', price: 40 },
+    { name: 'Black Coffee Regular', price: 30 },
+    { name: 'Cold Coffee', price: 130 },
+    { name: 'Caramel Cold Coffee', price: 150 },
+    { name: 'Chocolate Cold Coffee', price: 150 },
+    { name: 'Nutella Cold Coffee', price: 150 },
+    { name: 'Sukku Coffee Premium', price: 40 },
+    { name: 'Thati Bellam Premium Coffee', price: 40 },
+    { name: 'Staff Filter Coffee Small', price: 20 },
+    { name: 'Staff Premium Coffee', price: 30 },
   ];
 
   const teaItems = [
-    { name: 'Masala Tea', price: 20, description: 'Traditional tea brewed with aromatic spices' },
-    { name: 'Ginger Tea', price: 20, description: 'Refreshing tea with natural ginger flavor' },
-    { name: 'Classic Tea', price: 15, description: 'Simple and refreshing everyday tea' },
+    { name: 'Tea Premium', price: 30 },
+    { name: 'Small Tea', price: 20 },
+    { name: 'Staff Tea', price: 15 },
+    { name: 'Black Tea', price: 40 },
+    { name: 'Bellam Tea', price: 40 },
+    { name: 'Badam Tea', price: 40 },
+    { name: 'Green Tea', price: 40 },
+    { name: 'Spl. Masala Green Tea', price: 40 },
+    { name: 'Lemon Tea', price: 40 },
   ];
 
-  const snackItems = [
-    { name: 'Samosa', price: 15, description: 'Crispy snack filled with spiced potatoes' },
-    { name: 'Biscuits & Bakery Items', price: '10-20', description: 'Perfect to enjoy with coffee or tea' },
-    { name: 'Light Snacks', price: '20-40', description: 'Quick bites for a light refreshment' },
+  const milkItems = [
+    { name: 'Badam Milk 30', price: 30 },
+    { name: 'Badam Milk 40', price: 40 },
+    { name: 'Badam Milk (Hot)', price: 40 },
+    { name: 'Special Badam Milk (Cold)', price: 120 },
+    { name: 'Special Pista Milk (Cold)', price: 130 },
+    { name: 'Special Rose Milk (Cold)', price: 100 },
+    { name: 'Hot Milk (Bellam)', price: 40 },
+    { name: 'Hot Milk (Sugar)', price: 20 },
+    { name: 'Sukku Milk Premium', price: 40 },
+    { name: 'Ragi Malt (Hot)', price: 30 },
+    { name: 'Horlicks / Boost Premium', price: 50 },
+    { name: 'Hot Chocolate', price: 40 },
+  ];
+
+  const milkshakeItems = [
+    { name: 'Badam Milkshake', price: 120 },
+    { name: 'Chocolate Milkshake', price: 120 },
+    { name: 'Vanilla Milkshake', price: 120 },
+    { name: 'Strawberry Milkshake', price: 120 },
+    { name: 'Mango Milkshake', price: 120 },
+    { name: 'Black Currant Milkshake', price: 130 },
+    { name: 'Blue Berry Milkshake', price: 130 },
+    { name: 'Special Rose Milkshake', price: 130 },
+    { name: 'Spl. Pista Milkshake', price: 130 },
+    { name: 'Oreo Milkshake', price: 150 },
+    { name: 'Kit Kat Milkshake', price: 150 },
+    { name: 'Raseberry Milkshake', price: 150 },
+    { name: 'Tango Mango Milkshake', price: 120 },
+  ];
+
+  const lassiItems = [
+    { name: 'Sweet Lassi', price: 80 },
+    { name: 'Mango Lassi', price: 100 },
+    { name: 'Orange Lassi', price: 100 },
+    { name: 'Chocolate Lassi', price: 120 },
+    { name: 'Black Currant Lassi', price: 120 },
+    { name: 'Strawberry Lassi', price: 120 },
+    { name: 'Dry Fruit Lassi', price: 150 },
+  ];
+
+  const drinksItems = [
+    { name: 'Cola Rola Cola', price: 30 },
+    { name: 'Sprite 20', price: 20 },
+    { name: 'Sprite 40', price: 40 },
+    { name: 'Sprite 50', price: 50 },
+    { name: 'Thumbs Up 20', price: 20 },
+    { name: 'Thumbs Up 40', price: 40 },
+    { name: 'Thumbs Up 50', price: 50 },
+    { name: 'Maaza 600ml', price: 40 },
+    { name: 'Cold Drink 10', price: 10 },
+    { name: 'Cold Drink 20', price: 20 },
+    { name: 'Cold Drink 50', price: 50 },
+    { name: 'Cold Drink 100', price: 100 },
+    { name: 'Cold Drink Tin', price: 40 },
+    { name: 'Red Bull Big', price: 165 },
+    { name: 'Red Bull Small', price: 125 },
+    { name: 'Ocean Blue', price: 130 },
+    { name: 'Goli Soda', price: 35 },
+    { name: 'Waterbot 10', price: 10 },
+    { name: 'Waterbot 20', price: 20 },
+    { name: 'Waterbot 30', price: 30 },
+    { name: 'Virgin Mojito', price: 130 },
+    { name: 'Tango Mango Mojito', price: 120 },
+    { name: 'Masala Lemonade', price: 120 },
+    { name: 'Watermelon Slush', price: 80 },
+    { name: 'Kala Khatta Slush', price: 80 },
+    { name: 'Chilli Guava Squash', price: 80 },
+    { name: 'Green Apple', price: 120 },
+  ];
+
+  const snacksItems = [
+    { name: 'Aloo Samosa', price: 20 },
+    { name: 'Corn Samosa', price: 15 },
+    { name: 'Onion Samosa', price: 15 },
+    { name: 'Egg Puff', price: 30 },
+    { name: 'Veg Puff', price: 25 },
+    { name: 'Biscuit', price: 9 },
+    { name: 'Biscuits Dark Fantasy', price: 30 },
+    { name: 'Dark Fantasy Choco', price: 15 },
+    { name: 'Hide & Seek Biscuits', price: 30 },
+    { name: 'Bar Chocolate Granola', price: 52 },
+    { name: 'Chips', price: 50 },
+    { name: 'Popcorn', price: 30 },
+    { name: 'Cheese Pop Corn', price: 40 },
+    { name: 'Masala Pop Corn', price: 40 },
+    { name: 'Sweet Corn', price: 50 },
+    { name: 'Masala Sweet Corn', price: 60 },
+    { name: 'French Fries', price: 130 },
+    { name: 'Peri Peri French Fries', price: 150 },
+    { name: 'Cheese Balls', price: 120 },
+    { name: 'Jalapano Cheese Balls', price: 120 },
+    { name: 'Veggie Stix', price: 100 },
+  ];
+
+  const chickenItems = [
+    { name: 'Apollo Fish', price: 200 },
+    { name: 'Chicken Boneless Kebab', price: 250 },
+    { name: 'Chicken Burger', price: 70 },
+    { name: 'Chicken French Fries', price: 200 },
+    { name: 'Chicken Joint', price: 180 },
+    { name: 'Chicken Lollipop', price: 150 },
+    { name: 'Chicken Maggi', price: 150 },
+    { name: 'Chicken Nuggets', price: 220 },
+    { name: 'Chicken Popcorn', price: 200 },
+    { name: 'Chicken Roll', price: 60 },
+    { name: 'Chicken Sandwich', price: 150 },
+    { name: 'Chicken Wings', price: 200 },
+    { name: 'Chicken Egg Kulfi', price: 150 },
+    { name: 'Steamed Chicken Momos', price: 150 },
+    { name: 'Fried Chicken Momos', price: 130 },
+  ];
+
+  const eggItems = [
+    { name: 'Boiled Egg', price: 12 },
+    { name: 'Egg Omlet', price: 100 },
+    { name: 'Bread Omlet', price: 120 },
+    { name: 'Egg 65', price: 120 },
+    { name: 'Chilli Egg', price: 180 },
+    { name: 'Egg Maggi', price: 100 },
+    { name: 'Egg Kulfi Hot', price: 100 },
+    { name: 'Egg Cheese Sandwich', price: 130 },
+  ];
+
+  const vegItems = [
+    { name: 'Veg Burger', price: 60 },
+    { name: 'Veg Maggi', price: 80 },
+    { name: 'Veg Nuggets', price: 200 },
+    { name: 'Steamed Veg Momos', price: 130 },
+    { name: 'Fried Veg Momos', price: 100 },
+    { name: 'Paneer Roll', price: 60 },
+    { name: 'Cheese Tomato Chilli Sandwich', price: 120 },
+    { name: 'Corn Cheese Sandwich', price: 130 },
+    { name: 'Paneer Cheese Sandwich', price: 130 },
+    { name: 'Chocolate Sandwich', price: 120 },
+  ];
+
+  const confectioneryItems = [
+    { name: 'Kinder Joy', price: 45 },
+    { name: 'Orbit', price: 45 },
+    { name: 'Kit Kat Dark', price: 220 },
+    { name: 'Kit Kat Double Choco', price: 120 },
+    { name: 'Chocolate Big', price: 90 },
+    { name: 'Chocolate Small', price: 50 },
+    { name: 'Vanilla Big', price: 90 },
+    { name: 'Vanilla Small', price: 50 },
+    { name: 'Butter Scotch Big', price: 90 },
+    { name: 'Butter Scotch Small', price: 50 },
+    { name: 'Black Currant Big', price: 100 },
+    { name: 'Caramel Nuts Big', price: 90 },
+    { name: 'Caramel Nuts Small', price: 50 },
+    { name: 'Honey Almond Big', price: 90 },
+    { name: 'Honey Almond Small', price: 50 },
   ];
 
   const MenuCategory = ({ title, items, icon: Icon, delay = 0 }) => (
