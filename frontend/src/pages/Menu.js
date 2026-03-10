@@ -254,13 +254,13 @@ const Menu = () => {
 
   return (
     <div className="py-20">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-testid="menu-page">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" data-testid="menu-page">
         <motion.div {...fadeInUp} className="text-center mb-12">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight text-primary font-heading mb-6">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight font-heading luxury-gradient-text mb-6">
             Our Menu
           </h1>
-          <div className="w-24 h-1 bg-secondary mx-auto mb-4"></div>
-          <p className="text-lg md:text-xl leading-relaxed text-stone-600 max-w-3xl mx-auto">
+          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4A373] to-transparent mx-auto shadow-[0_0_20px_rgba(212,163,115,0.6)] mb-4"></div>
+          <p className="text-lg md:text-xl leading-relaxed text-[#F5F5DC]/80 max-w-3xl mx-auto">
             Discover our extensive selection of beverages, snacks, and delicious food items
           </p>
         </motion.div>
@@ -275,8 +275,8 @@ const Menu = () => {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
                 activeCategory === cat.id
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'bg-white text-primary hover:bg-stone-100 border border-stone-200'
+                  ? 'premium-button text-white shadow-[0_0_30px_rgba(212,163,115,0.6)] relative z-10'
+                  : 'glass-card text-[#F5F5DC] hover:bg-[rgba(212,163,115,0.1)]'
               }`}
               data-testid={`category-${cat.id}`}
             >
