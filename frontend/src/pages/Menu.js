@@ -193,33 +193,59 @@ const Menu = () => {
     { name: 'Honey Almond Small', price: 50 },
   ];
 
-  const MenuCategory = ({ title, items, icon: Icon, delay = 0 }) => (
+  const categories = [
+    { id: 'all', label: 'All Items' },
+    { id: 'coffee', label: 'Coffee & Hot Beverages', icon: Coffee, items: coffeeItems },
+    { id: 'tea', label: 'Tea', icon: Leaf, items: teaItems },
+    { id: 'milk', label: 'Milk & Health Drinks', icon: Milk, items: milkItems },
+    { id: 'milkshakes', label: 'Milkshakes', icon: Beer, items: milkshakeItems },
+    { id: 'lassi', label: 'Lassi', icon: Beer, items: lassiItems },
+    { id: 'drinks', label: 'Cold Drinks & Beverages', icon: CupSoda, items: drinksItems },
+    { id: 'snacks', label: 'Snacks & Quick Bites', icon: Cookie, items: snacksItems },
+    { id: 'chicken', label: 'Chicken Items', icon: Drumstick, items: chickenItems },
+    { id: 'egg', label: 'Egg Items', icon: Egg, items: eggItems },
+    { id: 'veg', label: 'Vegetarian Items', icon: Salad, items: vegItems },
+    { id: 'confectionery', label: 'Chocolates & Ice Cream', icon: Cookie, items: confectioneryItems },
+  ];
+
+  const allItems = [
+    ...coffeeItems,
+    ...teaItems,
+    ...milkItems,
+    ...milkshakeItems,
+    ...lassiItems,
+    ...drinksItems,
+    ...snacksItems,
+    ...chickenItems,
+    ...eggItems,
+    ...vegItems,
+    ...confectioneryItems,
+  ];
+
+  const displayItems = activeCategory === 'all' 
+    ? allItems 
+    : categories.find(cat => cat.id === activeCategory)?.items || [];
+
+  const MenuCategory = ({ title, items, icon: Icon }) => (
     <motion.div
       {...fadeInUp}
-      transition={{ delay }}
-      className="bg-white rounded-2xl p-8 shadow-sm border border-stone-100"
-      data-testid={`menu-category-${title.toLowerCase().replace(/\s/g, '-')}`}
+      className="bg-white rounded-2xl p-6 shadow-sm border border-stone-100"
     >
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-          <Icon className="w-6 h-6 text-secondary" />
+        <div className="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center">
+          <Icon className="w-5 h-5 text-secondary" />
         </div>
-        <h2 className="text-2xl md:text-3xl font-medium text-primary font-heading">{title}</h2>
+        <h2 className="text-xl md:text-2xl font-medium text-primary font-heading">{title}</h2>
       </div>
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {items.map((item, index) => (
           <div
             key={index}
-            className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 flex justify-between items-center border-l-4 border-transparent hover:border-secondary"
+            className="bg-stone-50 rounded-lg p-4 hover:bg-stone-100 transition-all duration-300 flex justify-between items-center border-l-2 border-transparent hover:border-secondary"
             data-testid={`menu-item-${index}`}
           >
-            <div className="flex-1">
-              <h3 className="text-lg font-heading font-medium text-primary mb-1">{item.name}</h3>
-              <p className="text-sm text-stone-600">{item.description}</p>
-            </div>
-            <div className="text-right ml-4">
-              <span className="text-2xl font-heading font-bold text-secondary">₹{item.price}</span>
-            </div>
+            <h3 className="text-sm font-medium text-primary flex-1 pr-2">{item.name}</h3>
+            <span className="text-lg font-heading font-bold text-secondary whitespace-nowrap">₹{item.price}</span>
           </div>
         ))}
       </div>
@@ -229,31 +255,71 @@ const Menu = () => {
   return (
     <div className="py-20">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-testid="menu-page">
-        <motion.div {...fadeInUp} className="text-center mb-16">
+        <motion.div {...fadeInUp} className="text-center mb-12">
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight text-primary font-heading mb-6">
             Our Menu
           </h1>
           <div className="w-24 h-1 bg-secondary mx-auto mb-4"></div>
           <p className="text-lg md:text-xl leading-relaxed text-stone-600 max-w-3xl mx-auto">
-            Discover our carefully curated selection of traditional South Indian beverages and snacks
+            Discover our extensive selection of beverages, snacks, and delicious food items
           </p>
         </motion.div>
 
-        <div className="space-y-8">
-          <MenuCategory title="Coffee" items={coffeeItems} icon={Coffee} delay={0.1} />
-          <MenuCategory title="Tea" items={teaItems} icon={Leaf} delay={0.2} />
-          <MenuCategory title="Snacks & Quick Bites" items={snackItems} icon={Cookie} delay={0.3} />
-        </div>
+        <motion.div 
+          {...fadeInUp}
+          className="mb-8 flex flex-wrap gap-2 justify-center"
+        >
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                activeCategory === cat.id
+                  ? 'bg-primary text-primary-foreground shadow-md'
+                  : 'bg-white text-primary hover:bg-stone-100 border border-stone-200'
+              }`}
+              data-testid={`category-${cat.id}`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </motion.div>
+
+        {activeCategory === 'all' ? (
+          <div className="space-y-8">
+            {categories.slice(1).map((category) => (
+              <MenuCategory
+                key={category.id}
+                title={category.label}
+                items={category.items}
+                icon={category.icon}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-8">
+            {categories
+              .filter(cat => cat.id === activeCategory)
+              .map((category) => (
+                <MenuCategory
+                  key={category.id}
+                  title={category.label}
+                  items={category.items}
+                  icon={category.icon}
+                />
+              ))}
+          </div>
+        )}
 
         <motion.div
           {...fadeInUp}
-          transition={{ delay: 0.4 }}
-          className="mt-12 text-center bg-stone-50 rounded-2xl p-8"
+          className="mt-12 text-center bg-primary text-primary-foreground rounded-2xl p-8"
         >
-          <p className="text-stone-600 text-lg">
+          <p className="text-lg mb-2">
             All our items are freshly prepared with quality ingredients.
-            <br />
-            <span className="text-secondary font-medium">Visit us to experience authentic flavors!</span>
+          </p>
+          <p className="text-secondary text-xl font-heading font-medium">
+            Visit us to experience authentic flavors!
           </p>
         </motion.div>
       </section>
