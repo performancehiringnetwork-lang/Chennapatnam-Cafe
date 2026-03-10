@@ -54,9 +54,9 @@ const Layout = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
-            <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
-              <Coffee className="w-8 h-8 text-primary" />
-              <span className="text-xl md:text-2xl font-heading font-bold text-primary">
+            <Link to="/" className="flex items-center gap-2 group" data-testid="logo-link">
+              <Coffee className="w-8 h-8 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.5)] group-hover:drop-shadow-[0_0_20px_rgba(212,163,115,0.8)] transition-all" />
+              <span className="text-xl md:text-2xl font-heading font-bold luxury-gradient-text">
                 Chennapatnam Filter Coffee
               </span>
             </Link>
@@ -66,8 +66,8 @@ const Layout = () => {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`text-[#291C16] hover:text-secondary font-medium transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all hover:after:w-full ${
-                    location.pathname === link.to ? 'text-secondary' : ''
+                  className={`text-[#F5F5DC] hover:text-[#D4A373] font-medium transition-all relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#D4A373] after:transition-all hover:after:w-full after:shadow-[0_0_10px_rgba(212,163,115,0.8)] ${
+                    location.pathname === link.to ? 'text-[#D4A373]' : ''
                   }`}
                   data-testid={`nav-${link.label.toLowerCase()}`}
                 >
@@ -76,7 +76,7 @@ const Layout = () => {
               ))}
               <a
                 href="tel:9966694748"
-                className="bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-6 py-2 font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg flex items-center gap-2"
+                className="premium-button text-white rounded-full px-6 py-2 font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(212,163,115,0.6)] flex items-center gap-2 relative z-10"
                 data-testid="call-button"
               >
                 <Phone className="w-4 h-4" />
@@ -85,7 +85,7 @@ const Layout = () => {
             </div>
 
             <button
-              className="md:hidden text-primary"
+              className="md:hidden text-[#D4A373]"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="mobile-menu-button"
             >
