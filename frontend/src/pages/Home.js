@@ -137,17 +137,17 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-stone-50" data-testid="customer-love-section">
+      <section className="py-16 md:py-24 relative z-10" data-testid="customer-love-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-primary font-heading mb-4">
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight font-heading luxury-gradient-text mb-4">
               Why Customers Love Us
             </h2>
             <div className="flex items-center justify-center gap-2 text-2xl mb-2">
-              <Star className="w-6 h-6 text-secondary fill-secondary" />
-              <span className="font-heading font-bold text-primary">4.6 / 5</span>
+              <Star className="w-6 h-6 text-[#D4A373] fill-[#D4A373] drop-shadow-[0_0_15px_rgba(212,163,115,0.8)]" />
+              <span className="font-heading font-bold luxury-gradient-text">4.6 / 5</span>
             </div>
-            <p className="text-stone-600">Rated by our valued customers</p>
+            <p className="text-[#F5F5DC]/70">Rated by our valued customers</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -161,15 +161,15 @@ const Home = () => {
                 key={index}
                 {...fadeInUp}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-stone-100"
+                className="glass-card premium-card p-6 rounded-2xl"
                 data-testid={`customer-feedback-${index}`}
               >
                 <div className="flex gap-1 mb-3">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-secondary fill-secondary" />
+                    <Star key={i} className="w-4 h-4 text-[#D4A373] fill-[#D4A373]" />
                   ))}
                 </div>
-                <p className="text-stone-600 text-sm">"{feedback}"</p>
+                <p className="text-[#F5F5DC]/85 text-sm">"{feedback}"</p>
               </motion.div>
             ))}
           </div>
