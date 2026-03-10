@@ -1,0 +1,168 @@
+import React, { useState, useEffect } from 'react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Coffee, Menu as MenuIcon, X, Phone } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const Layout = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location]);
+
+  const navLinks = [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+    { to: '/menu', label: 'Menu' },
+    { to: '/gallery', label: 'Gallery' },
+    { to: '/reviews', label: 'Reviews' },
+    { to: '/contact', label: 'Contact' },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <nav
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-stone-50/95 backdrop-blur-md shadow-sm py-3'
+            : 'bg-transparent py-5'
+        }`}
+        data-testid="navbar"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center">
+            <Link to="/" className="flex items-center gap-2" data-testid="logo-link">
+              <Coffee className="w-8 h-8 text-primary" />
+              <span className="text-xl md:text-2xl font-heading font-bold text-primary">
+                Chennapatnam Filter Coffee
+              </span>
+            </Link>
+
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`text-[#291C16] hover:text-secondary font-medium transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-secondary after:transition-all hover:after:w-full ${
+                    location.pathname === link.to ? 'text-secondary' : ''
+                  }`}
+                  data-testid={`nav-${link.label.toLowerCase()}`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <a
+                href="tel:9966694748"
+                className="bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-6 py-2 font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg flex items-center gap-2"
+                data-testid="call-button"
+              >
+                <Phone className="w-4 h-4" />
+                Call Now
+              </a>
+            </div>
+
+            <button
+              className="md:hidden text-primary"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              data-testid="mobile-menu-button"
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-stone-50 border-t border-stone-200 overflow-hidden"
+              data-testid="mobile-menu"
+            >
+              <div className="px-4 py-4 space-y-3">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className={`block py-2 text-[#291C16] hover:text-secondary font-medium ${
+                      location.pathname === link.to ? 'text-secondary' : ''
+                    }`}
+                    data-testid={`mobile-nav-${link.label.toLowerCase()}`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <a
+                  href="tel:9966694748"
+                  className="block bg-primary text-primary-foreground hover:bg-primary-hover rounded-full px-6 py-3 font-medium text-center"
+                  data-testid="mobile-call-button"
+                >
+                  Call Now
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+
+      <main className="flex-1 pt-16">
+        <Outlet />
+      </main>
+
+      <footer className="bg-primary text-primary-foreground py-12" data-testid="footer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <Coffee className="w-6 h-6" />
+                <span className="text-xl font-heading font-bold">Chennapatnam Filter Coffee</span>
+              </div>
+              <p className="text-stone-300 text-sm">
+                Authentic South Indian Coffee Experience
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-heading font-semibold text-lg mb-4">Quick Links</h3>
+              <div className="space-y-2">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    className="block text-stone-300 hover:text-secondary transition-colors text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-heading font-semibold text-lg mb-4">Contact</h3>
+              <p className="text-stone-300 text-sm mb-2">MVP Colony, Visakhapatnam</p>
+              <p className="text-stone-300 text-sm mb-2">Phone: 99666 94748</p>
+              <p className="text-stone-300 text-sm">Open Daily: 5:00 AM - 10:00 PM</p>
+            </div>
+          </div>
+
+          <div className="mt-8 pt-8 border-t border-stone-600 text-center text-stone-300 text-sm">
+            <p>© 2026 Chennapatnam Filter Coffee. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default Layout;
