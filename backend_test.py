@@ -124,10 +124,20 @@ class ChennapatnamAPITester:
     def test_duplicate_newsletter_subscription(self):
         """Test POST /api/newsletter with same email - should return 400 error"""
         newsletter_data = {
-            "email": "newsletter@example.com"
+            "email": "duplicate_test@example.com"
         }
         
-        success, response = self.run_test(
+        # First subscription should succeed
+        success1, response1 = self.run_test(
+            "First Newsletter Subscription",
+            "POST",
+            "api/newsletter",
+            200,
+            data=newsletter_data
+        )
+        
+        # Second subscription with same email should fail
+        success2, response2 = self.run_test(
             "Duplicate Newsletter Subscription",
             "POST",
             "api/newsletter",
@@ -135,9 +145,10 @@ class ChennapatnamAPITester:
             data=newsletter_data
         )
         
-        if success:
-            print("Correctly rejected duplicate email subscription")
-        return success
+        if success1 and success2:
+            print("Correctly handled duplicate email subscription")
+            return True
+        return False
 
     def run_all_tests(self):
         """Run all API tests in sequence"""
