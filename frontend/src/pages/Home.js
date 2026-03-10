@@ -176,13 +176,13 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-white" data-testid="specialties-section">
+      <section className="py-16 md:py-24 relative z-10" data-testid="specialties-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-primary font-heading mb-4">
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight font-heading luxury-gradient-text mb-4">
               Our Specialties
             </h2>
-            <div className="w-24 h-1 bg-secondary mx-auto"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4A373] to-transparent mx-auto shadow-[0_0_20px_rgba(212,163,115,0.6)]"></div>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -193,16 +193,16 @@ const Home = () => {
                   key={index}
                   {...fadeInUp}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 border border-stone-100 group text-center"
+                  className="glass-card premium-card rounded-2xl p-8 text-center group"
                   data-testid={`specialty-${index}`}
                 >
-                  <div className="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/10 transition-colors">
-                    <Icon className="w-8 h-8 text-secondary" />
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#D4A373]/20 to-transparent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-[0_0_30px_rgba(212,163,115,0.4)] transition-all">
+                    <Icon className="w-8 h-8 text-[#D4A373] drop-shadow-[0_0_10px_rgba(212,163,115,0.6)]" />
                   </div>
-                  <h3 className="text-xl font-heading font-medium text-primary mb-2">
+                  <h3 className="text-xl font-heading font-medium text-[#F5F5DC] mb-2">
                     {specialty.title}
                   </h3>
-                  <p className="text-stone-600 text-sm">{specialty.description}</p>
+                  <p className="text-[#F5F5DC]/70 text-sm">{specialty.description}</p>
                 </motion.div>
               );
             })}
