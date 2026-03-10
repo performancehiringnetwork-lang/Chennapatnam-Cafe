@@ -313,12 +313,12 @@ const Menu = () => {
 
         <motion.div
           {...fadeInUp}
-          className="mt-12 text-center bg-primary text-primary-foreground rounded-2xl p-8"
+          className="mt-12 text-center glass-card rounded-2xl p-8 text-[#F5F5DC]"
         >
           <p className="text-lg mb-2">
             All our items are freshly prepared with quality ingredients.
           </p>
-          <p className="text-secondary text-xl font-heading font-medium">
+          <p className="text-[#D4A373] text-xl font-heading font-medium drop-shadow-[0_0_10px_rgba(212,163,115,0.6)]">
             Visit us to experience authentic flavors!
           </p>
         </motion.div>
