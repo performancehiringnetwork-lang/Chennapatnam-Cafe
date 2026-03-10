@@ -106,18 +106,18 @@ const Home = () => {
         </motion.div>
       </section>
 
-      <section className="py-16 md:py-24 bg-white" data-testid="about-section">
+      <section className="py-16 md:py-24 relative z-10" data-testid="about-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeInUp} className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-primary font-heading mb-4">
+            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight font-heading luxury-gradient-text mb-4">
               About Our Café
             </h2>
-            <div className="w-24 h-1 bg-secondary mx-auto"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-[#D4A373] to-transparent mx-auto shadow-[0_0_20px_rgba(212,163,115,0.6)]"></div>
           </motion.div>
 
           <motion.div
             {...fadeInUp}
-            className="max-w-4xl mx-auto text-center space-y-4 text-base leading-relaxed text-stone-600"
+            className="max-w-4xl mx-auto text-center space-y-4 text-base leading-relaxed text-[#F5F5DC]/85 glass-card p-8 rounded-3xl"
           >
             <p>
               At Chennapatnam Filter Coffee, we believe that great coffee brings people together. Our
