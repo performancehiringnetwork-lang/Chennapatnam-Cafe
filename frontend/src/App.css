@@ -5,7 +5,8 @@
 
 .star {
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 0 3px rgba(212, 163, 115, 0.5));
 }
 
 .star.filled {
@@ -13,9 +14,131 @@
 }
 
 .star.empty {
-  color: #E7E5E4;
+  color: rgba(255, 255, 255, 0.15);
 }
 
 .star:hover {
-  transform: scale(1.1);
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 8px rgba(212, 163, 115, 0.8));
+}
+
+/* Floating Decorative Elements */
+.coffee-beans-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Premium Card Hover Effect */
+.premium-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.5), rgba(212, 163, 115, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Luxury Gradient Text */
+.luxury-gradient-text {
+  background: linear-gradient(135deg, #FDFBF7 0%, #D4A373 50%, #FDFBF7 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* Menu Item Premium Style */
+.menu-item-premium {
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.menu-item-premium:hover {
+  background: rgba(212, 163, 115, 0.08);
+  border-left-color: #D4A373;
+  transform: translateX(4px);
+}
+
+/* Image Overlay Effect */
+.premium-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.premium-image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.1) 0%, rgba(44, 24, 16, 0.3) 100%);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.premium-image-container:hover::after {
+  opacity: 0.3;
+}
+
+.premium-image-container img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Loading Shimmer Effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 25%,
+    rgba(212, 163, 115, 0.1) 50%,
+    rgba(255, 255, 255, 0.02) 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
 }
